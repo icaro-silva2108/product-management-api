@@ -43,11 +43,11 @@ public class Product {
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
-    Instant createdAt;
+    private Instant createdAt;
 
     @UpdateTimestamp
     @Column(name = "updated_at")
-    Instant updatedAt;
+    private Instant updatedAt;
 
 
     public Product(
