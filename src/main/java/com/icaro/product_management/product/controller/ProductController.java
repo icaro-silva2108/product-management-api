@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -28,10 +29,14 @@ public class ProductController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ProductResponseDTO>> listProducts() {
+    public ResponseEntity<List<ProductResponseDTO>> listProducts(
+            @RequestParam(required = false) Long categoryId,
+            @RequestParam(required = false) BigDecimal minPrice,
+            @RequestParam(required = false) BigDecimal maxPrice
+            ) {
 
         return ResponseEntity
-                .ok(productService.listAllProducts());
+                .ok(productService.listAllProducts(categoryId, minPrice, maxPrice));
     }
 
     @GetMapping("/{product-id}")

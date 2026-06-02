@@ -9,11 +9,14 @@ import com.icaro.product_management.product.dtos.ProductRequestDTO;
 import com.icaro.product_management.product.dtos.ProductResponseDTO;
 import com.icaro.product_management.product.model.Product;
 import com.icaro.product_management.product.repository.ProductRepository;
+import com.icaro.product_management.product.specs.ProductSpecification;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -64,9 +67,28 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
-    public List<ProductResponseDTO> listAllProducts() {
+    public List<ProductResponseDTO> listAllProducts(
+            Long categoryId,
+            BigDecimal minPrice,
+            BigDecimal maxPrice
+    ) {
 
-        return productRepository.findAll().stream()
+        Specification<Product> spec = Specification.unrestricted();
+
+        if (categoryId != null) {
+
+            spec = spec.and(ProductSpecification.hasCategory(categoryId));
+        }
+        if (minPrice != null) {
+
+            spec = spec.and(ProductSpecification.hasMinPrice(minPrice));
+        }
+        if (maxPrice != null) {
+
+            spec = spec.and(ProductSpecification.hasMaxPrice(maxPrice));
+        }
+
+        return productRepository.findAll(spec).stream()
                 .map(this::toResponseDto)
                 .toList();
     }
