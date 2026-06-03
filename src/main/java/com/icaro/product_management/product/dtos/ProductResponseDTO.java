@@ -1,6 +1,6 @@
 package com.icaro.product_management.product.dtos;
 
-import com.icaro.product_management.category.dtos.CategoryResponseDTO;
+import com.icaro.product_management.category.dtos.CategoryResponseForProductDTO;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -12,7 +12,7 @@ public record ProductResponseDTO(
         String description,
         BigDecimal price,
         Integer stock,
-        CategoryResponseDTO category,
+        CategoryResponseForProductDTO category,
         Instant createdAt,
         Instant updatedAt
 ) {}

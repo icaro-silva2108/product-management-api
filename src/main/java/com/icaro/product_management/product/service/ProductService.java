@@ -1,6 +1,6 @@
 package com.icaro.product_management.product.service;
 
-import com.icaro.product_management.category.dtos.CategoryResponseDTO;
+import com.icaro.product_management.category.dtos.CategoryResponseForProductDTO;
 import com.icaro.product_management.category.model.Category;
 import com.icaro.product_management.category.repository.CategoryRepository;
 import com.icaro.product_management.exceptions.ProductAlreadyExistsException;
@@ -35,10 +35,9 @@ public class ProductService {
                 product.getDescription(),
                 product.getPrice(),
                 product.getStock(),
-                new CategoryResponseDTO(
+                new CategoryResponseForProductDTO(
                         product.getCategory().getId(),
-                        product.getCategory().getName(),
-                        product.getCategory().getCreatedAt()
+                        product.getCategory().getName()
                 ),
                 product.getCreatedAt(),
                 product.getUpdatedAt()
@@ -136,7 +135,7 @@ public class ProductService {
         product.setStock(requestDTO.stock());
         product.setCategory(category);
 
-        Product productSaved = productRepository.save(product);
+        Product productSaved = productRepository.saveAndFlush(product);
         return toResponseDto(productSaved);
     }
 
