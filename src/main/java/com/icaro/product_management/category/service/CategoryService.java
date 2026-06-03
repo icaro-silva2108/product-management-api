@@ -35,7 +35,9 @@ public class CategoryService {
     public CategoryResponseDTO createCategory(CategoryRequestDTO requestDTO) {
 
         if (categoryRepository.existsByName(requestDTO.name())) {
-            throw new CategoryAlreadyExistsException("already exists a category with this name");
+            throw new CategoryAlreadyExistsException(
+                    String.format("category with name %s already exists", requestDTO.name())
+            );
         }
 
         Category category = new Category(requestDTO.name());
@@ -55,7 +57,9 @@ public class CategoryService {
     public void deleteCategory(Long id) {
 
         Category category = categoryRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("category not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        String.format("category with id %d not found", id))
+                );
 
         if (productRepository.existsByCategoryId(id)) {
             throw new CategoryHasProductsException("could not delete category with associated products");

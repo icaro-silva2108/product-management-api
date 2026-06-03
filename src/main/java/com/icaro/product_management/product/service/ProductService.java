@@ -48,10 +48,14 @@ public class ProductService {
     public ProductResponseDTO createProduct(ProductRequestDTO requestDTO) {
 
         Category category = categoryRepository.findById(requestDTO.categoryId())
-                .orElseThrow(() -> new ResourceNotFoundException("category not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        String.format("category with id %d not found", requestDTO.categoryId()))
+                );
 
         if (productRepository.existsByName(requestDTO.name())) {
-            throw new ProductAlreadyExistsException("already exists a product with this name");
+            throw new ProductAlreadyExistsException(
+                    String.format("product with name %s already exists", requestDTO.name())
+            );
         }
 
         Product product = new Product(
@@ -97,7 +101,9 @@ public class ProductService {
     public ProductResponseDTO findProductById(Long id) {
 
         Product product = productRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("product not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        String.format("product with id %d not found", id)
+                ));
 
         return toResponseDto(product);
     }
@@ -105,18 +111,24 @@ public class ProductService {
     public ProductResponseDTO updateProduct(Long id, ProductRequestDTO requestDTO) {
 
         Product product = productRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("product not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        String.format("product with id %d not found", id)
+                ));
 
         Product existing = productRepository.findByName(requestDTO.name())
                 .orElse(null);
 
         if (existing != null && !product.getId().equals(existing.getId())) {
 
-            throw new ProductAlreadyExistsException("already exists a product with this name");
+            throw new ProductAlreadyExistsException(
+                    String.format("product with name %s already exists", requestDTO.name())
+            );
         }
 
         Category category = categoryRepository.findById(requestDTO.categoryId())
-                .orElseThrow(() -> new ResourceNotFoundException("category not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        String.format("category with id %d not found", requestDTO.categoryId())
+                ));
 
         product.setName(requestDTO.name());
         product.setDescription(requestDTO.description());
@@ -131,7 +143,9 @@ public class ProductService {
     public void deleteProduct(Long id) {
 
         Product product = productRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("product not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        String.format("product with id %d not found", id)
+                ));
 
         productRepository.delete(product);
     }
