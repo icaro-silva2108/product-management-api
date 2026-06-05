@@ -9,6 +9,7 @@ import com.icaro.product_management.exceptions.dtos.GenericResponseExceptionDTO;
 import com.icaro.product_management.exceptions.dtos.ValidationErrorResponseDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -66,6 +67,14 @@ public class GlobalHandlerException {
                 );
 
         ValidationErrorResponseDTO errorResponse = new ValidationErrorResponseDTO(400, "field validation errors", errors);
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    private ResponseEntity<GenericResponseExceptionDTO> InvalidJsonHandler(HttpMessageNotReadableException exception) {
+
+        GenericResponseExceptionDTO errorResponse = new GenericResponseExceptionDTO(400, "invalid JSON body request");
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
     }
